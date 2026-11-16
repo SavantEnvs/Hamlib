@@ -1,0 +1,10 @@
+project: savantenvs/Hamlib
+target: fuzz_stream_proto
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_stream_proto/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_stream_proto
+    libfuzzer: true
+    dictionary: /mayhem/mayhem/fuzz_stream_proto/fuzz_stream_proto.dict
+    timeout: 10

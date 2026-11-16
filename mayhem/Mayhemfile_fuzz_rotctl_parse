@@ -1,0 +1,10 @@
+project: savantenvs/Hamlib
+target: fuzz_rotctl_parse
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_rotctl_parse/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_rotctl_parse
+    libfuzzer: true
+    dictionary: /mayhem/mayhem/fuzz_rotctl_parse/fuzz_rotctl_parse.dict
+    timeout: 10

@@ -1,0 +1,10 @@
+project: savantenvs/Hamlib
+target: fuzz_icom_network_proto
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_icom_network_proto/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_icom_network_proto
+    libfuzzer: true
+    dictionary: /mayhem/mayhem/fuzz_icom_network_proto/fuzz_icom_network_proto.dict
+    timeout: 10
